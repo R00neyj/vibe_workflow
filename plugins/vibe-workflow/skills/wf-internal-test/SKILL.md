@@ -5,6 +5,8 @@ description: vibe-workflow stage 14 (Release, full mode). Create a guide and fee
 
 # wf-internal-test — 14. Internal test [Release]
 
+> Host note: if paths below still contain the literal `CLAUDE_PLUGIN_ROOT` variable (omp and other non-Claude-Code hosts), replace it with the absolute path of the plugin root, the parent of the `skills/` folder holding this skill (`<skill dir>/../..`). `AskUserQuestion` = the host's question tool (`ask` in omp).
+
 Before starting, Read `${CLAUDE_PLUGIN_ROOT}/reference/stage-rules.md` and follow the common procedure. Stage key: `internal-test`.
 You cannot contact testers directly. Write the guide, have the user deliver it, and have them paste back the feedback.
 

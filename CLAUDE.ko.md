@@ -58,6 +58,10 @@ claude plugin list          # Status 가 enabled 인지 확인. 로드 실패도
 - atom ref 는 문자열 리터럴이어야 한다(`{ plugin: 'vibe-workflow', key: ... }`) — 상수를 쓰면 validator 가 거부한다. 값의 필드가 바뀌면 atom 의 `shape` 태그를 바꾼다.
 - `plugin.json` 에 `"hooks"` 필드를 넣지 않는다. `hooks/hooks.json` 은 자동으로 로드된다.
 
+**omp**([oh-my-pi](https://github.com/can1357/oh-my-pi))도 같은 플러그인을 로드한다: 스킬은 Claude 플러그인 provider 로, 진행 표시는 `package.json` → `omp.extensions` → `omp/progress.ts` 로.
+- `omp/progress.ts` 는 `register.tsx` 의 omp 대응물이다: 같은 데이터원(`wfctl status --json`), 하단 상태줄, 위젯을 켜고 끄는 `/progress`. 규칙도 같다: 읽기 전용, 주입 없음, 차단 없음, `.workflow/config.json` 이 없으면 아무것도 안 함.
+- omp 는 스킬 본문의 `${CLAUDE_PLUGIN_ROOT}` 를 치환하지 않고 `AskUserQuestion` 도 없다. 모든 `SKILL.md` 는 제목 아래 한 줄 `Host note` 로 둘 다 대응시킨다. 새 스킬에도 넣는다.
+
 ### 허브 + 위키 문서
 
 대상 프로젝트에서 `.workflow/README.md` 가 허브다: 개요, 진행 표, 결정 로그, 열린 질문.
@@ -87,7 +91,8 @@ status: done
 ```
 scripts/lib/wf.js        STAGES 표, 마커 파싱, 진행 판정, 허브 렌더링 — 순수, 입력만으로 답한다
 scripts/wfctl.js         CLI: init / status [--json] / sync / new / screen / check / deploy / doctor — 파일 쓰기는 여기에만
-hooks/register.tsx       진행 패널 mod (UI 전용), wfctl status --json 을 읽는다
+hooks/register.tsx       Claude Code 용 진행 패널 mod (UI 전용), wfctl status --json 을 읽는다
+omp/progress.ts          omp 용 진행 확장 (상태줄 + /progress 위젯), wfctl status --json 을 읽는다
 types/index.d.ts         mod 의 $.state 계약
 reference/stage-rules.md 모든 단계 스킬이 먼저 읽는 공통 규약
 reference/ui-anti-slop.md 4·5·8·10·12단계가 읽는 AI 슬롭 UI 체크리스트 (impeccable / taste-skill / zero-slop 을 의역, Sources 출처 표기 유지)
@@ -146,6 +151,7 @@ templates/               허브, 단계 문서, 와이어프레임 HTML/CSS
 
 - `wfctl` 은 `node "${CLAUDE_PLUGIN_ROOT}/scripts/wfctl.js"` 로 호출한다
 - 단계 스킬은 `${CLAUDE_PLUGIN_ROOT}/reference/stage-rules.md` 를 읽는 것으로 시작한다. 공통 규칙은 각 스킬에 복사하지 말고 거기에 둔다
+- 각 스킬 제목 아래 `Host note` 줄을 유지한다(omp: 플러그인 루트 대체 경로, `AskUserQuestion` → `ask`)
 - 스킬이 완료를 지어내지 않게 한다: 마커 `status` 는 사용자가 `AskUserQuestion` 으로 확인한 뒤에만 바꾼다
 - frontmatter 의 `description` 에 **사용자가 실제로 입력할 영어 표현**을 넣는다(모델이 이걸로 스킬을 고른다)
 - 사람 판단이 필요한 곳에는 `AskUserQuestion` 을 명시한다. "사용자에게 묻는다"만으로는 건너뛰어진다

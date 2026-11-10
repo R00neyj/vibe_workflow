@@ -5,6 +5,8 @@ description: vibe-workflow stage 8 (UI, full mode). Render the DESIGN.md tokens 
 
 # wf-ui-sample — 8. Styled key screens [UI]
 
+> Host note: if paths below still contain the literal `CLAUDE_PLUGIN_ROOT` variable (omp and other non-Claude-Code hosts), replace it with the absolute path of the plugin root, the parent of the `skills/` folder holding this skill (`<skill dir>/../..`). `AskUserQuestion` = the host's question tool (`ask` in omp).
+
 Before starting, Read `${CLAUDE_PLUGIN_ROOT}/reference/stage-rules.md` and follow the common procedure. Stage key: `ui-sample`.
 Skipped in lite mode: then `/wf-prototype` does the same job in its "Tokens and components first" and "Design check" steps.
 Static HTML/CSS only: the stack is chosen later (stage 9), so nothing here depends on one.

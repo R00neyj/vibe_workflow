@@ -5,6 +5,8 @@ description: vibe-workflow stage 4 (UI, full mode). Collect screen-level UI refe
 
 # wf-references — 4. UI references [UI]
 
+> Host note: if paths below still contain the literal `CLAUDE_PLUGIN_ROOT` variable (omp and other non-Claude-Code hosts), replace it with the absolute path of the plugin root, the parent of the `skills/` folder holding this skill (`<skill dir>/../..`). `AskUserQuestion` = the host's question tool (`ask` in omp).
+
 Before starting, Read `${CLAUDE_PLUGIN_ROOT}/reference/stage-rules.md` and follow the common procedure. Stage key: `references`.
 
 The brief's reference research compares services. This stage is screen-level: how others lay out, compose and animate the same kind of screen.

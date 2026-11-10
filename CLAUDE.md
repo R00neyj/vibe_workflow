@@ -58,6 +58,10 @@ The only module is the progress panel mod (`hooks/hooks.json` → `{ "modules": 
 - Atom refs must use string literals (`{ plugin: 'vibe-workflow', key: ... }`) — the validator rejects a constant. Change an atom's `shape` tag when its value's fields change.
 - Do not put a `"hooks"` field in `plugin.json`; `hooks/hooks.json` is loaded automatically.
 
+**omp** ([oh-my-pi](https://github.com/can1357/oh-my-pi)) loads the same plugin: skills via its Claude-plugin provider, the progress display via `package.json` → `omp.extensions` → `omp/progress.ts`.
+- `omp/progress.ts` is the omp counterpart of `register.tsx`: same data source (`wfctl status --json`), a footer status line, and `/progress` toggling a widget. Same rules: read-only, nothing injected, nothing blocked, nothing without `.workflow/config.json`.
+- omp does not expand `${CLAUDE_PLUGIN_ROOT}` in skill bodies and has no `AskUserQuestion`. Every `SKILL.md` carries the one-line `Host note` under its title that maps both; keep it in new skills.
+
 ### Hub + wiki documents
 
 In the target project, `.workflow/README.md` is the hub: overview, progress table, decision log, open questions.
@@ -87,7 +91,8 @@ Never cache a decision anywhere else. Keep the same principle when adding a stag
 ```
 scripts/lib/wf.js        STAGES table, marker parsing, progress, hub rendering — pure, answers from input
 scripts/wfctl.js         CLI: init / status [--json] / sync / new / screen / check / deploy / doctor — file writes live here
-hooks/register.tsx       progress panel mod (UI only), reads wfctl status --json
+hooks/register.tsx       progress panel mod for Claude Code (UI only), reads wfctl status --json
+omp/progress.ts          omp progress extension (status line + /progress widget), reads wfctl status --json
 types/index.d.ts         the mod's $.state contract
 reference/stage-rules.md shared rules every stage skill reads first
 reference/ui-anti-slop.md AI-slop UI checklist read by stages 4, 5, 8, 10, 12 (paraphrased from impeccable / taste-skill / zero-slop; keep the Sources credits)
@@ -146,6 +151,7 @@ After changing the panel or the `status --json` shape, run `claude plugin valida
 
 - Invoke `wfctl` as `node "${CLAUDE_PLUGIN_ROOT}/scripts/wfctl.js"`
 - Stage skills start by reading `${CLAUDE_PLUGIN_ROOT}/reference/stage-rules.md`. Put shared rules there, not copied into each skill
+- Keep the `Host note` line under each skill title (omp: plugin root fallback, `AskUserQuestion` → `ask`)
 - Never let a skill invent completion: marker `status` changes only after the user confirms via `AskUserQuestion`
 - Put **English phrasing that users would actually type** into the `description` in the frontmatter (the model selects skills by it)
 - Where human judgment is required, instruct `AskUserQuestion` explicitly. "Ask the user" on its own gets skipped

@@ -1,6 +1,6 @@
 # vibe-workflow
 
-A Claude Code plugin that guides vibe coding through 15 stages (9 in lite mode): **Planning → UX → UI → Development → Release**.
+A Claude Code plugin that guides vibe coding through 15 stages (9 in lite mode): **Planning → UX → UI → Development → Release**. It also runs in [omp](https://omp.sh) (oh-my-pi).
 You build with one hub document and a wiki of per-stage documents. No blocking hooks — everything is a skill. A read-only progress panel appears on the right side of the screen.
 
 ## Flow
@@ -82,6 +82,7 @@ Next 8. Styled key screens
 - `/progress`: opens the panel and prints the full stage list as text.
 - Refresh: 1.5 seconds after a Bash, Edit, Write, Skill, or Agent call, plus every 30 seconds.
 - Injects nothing into prompts or tool calls and blocks nothing. Does nothing in projects without `.workflow/`.
+- In omp the same data shows as a footer status line, and `/progress` toggles a widget above the prompt with the per-phase bars and the current and next stage. No docked pane.
 
 ## Document structure — hub + wiki
 
@@ -146,6 +147,19 @@ For team distribution, commit this to the consuming project's `.claude/settings.
 
 While developing the plugin, skip installing and use `claude --plugin-dir "$(pwd)/plugins/vibe-workflow"`.
 
+### omp
+
+```bash
+omp plugin marketplace add R00neyj/vibe_workflow   # or ./ from the repository root
+omp plugin install vibe-workflow@vibe-workflow
+omp plugin list
+```
+
+Skills load as in Claude Code; `package.json` → `omp.extensions` loads the progress display (`omp/progress.ts`). Restart the session after installing.
+omp does not expand `${CLAUDE_PLUGIN_ROOT}` inside skills and calls its question tool `ask`; each skill's `Host note` line tells the model how to map both.
+While developing, load the working copy with `omp -e "$(pwd)/plugins/vibe-workflow"`.
+If the plugin is also installed in Claude Code at a different version, omp sees both copies and keeps one under the bare skill names; update both to the same version.
+
 ### Upgrading from 0.1.x
 
 Not compatible. The 0.1.x `.workflow/` (state.json, tasks/) is not read. Run `wfctl init` fresh and move what you need into the new docs.
@@ -199,7 +213,9 @@ plugins/vibe-workflow/
 ├── .claude-plugin/plugin.json
 ├── reference/stage-rules.md    Rules shared by stage skills (doc structure, length, involvement level, links)
 ├── reference/ui-anti-slop.md   AI-slop UI patterns, alternatives, detection searches
-├── hooks/register.tsx          Progress panel mod (read-only UI)
+├── hooks/register.tsx          Progress panel mod for Claude Code (read-only UI)
+├── omp/progress.ts             Progress status line + /progress widget for omp (read-only)
+├── package.json                omp manifest (`omp.extensions`)
 ├── types/index.d.ts            Panel state type contract
 ├── scripts/wfctl.js            CLI
 ├── scripts/lib/wf.js           Stage definitions, marker parsing, progress judgment, hub rendering

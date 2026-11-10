@@ -5,6 +5,8 @@ description: vibe-workflow stage 12 (Development). Turn the tested prototype int
 
 # wf-hardening — 12. Hardening & verification [Development]
 
+> Host note: if paths below still contain the literal `CLAUDE_PLUGIN_ROOT` variable (omp and other non-Claude-Code hosts), replace it with the absolute path of the plugin root, the parent of the `skills/` folder holding this skill (`<skill dir>/../..`). `AskUserQuestion` = the host's question tool (`ask` in omp).
+
 Before starting, Read `${CLAUDE_PLUGIN_ROOT}/reference/stage-rules.md` and follow the common procedure. Stage key: `hardening`.
 Usability proved people can use it; this stage proves it works and holds up.
 

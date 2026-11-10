@@ -5,6 +5,8 @@ description: Install vibe-workflow into a project, create the hub document (.wor
 
 # wf-init — Install
 
+> Host note: if paths below still contain the literal `CLAUDE_PLUGIN_ROOT` variable (omp and other non-Claude-Code hosts), replace it with the absolute path of the plugin root, the parent of the `skills/` folder holding this skill (`<skill dir>/../..`). `AskUserQuestion` = the host's question tool (`ask` in omp).
+
 `WFCTL` = `node "${CLAUDE_PLUGIN_ROOT}/scripts/wfctl.js"`
 
 ## Procedure

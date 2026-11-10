@@ -4,6 +4,8 @@ Every `wf-*` stage skill follows this document before starting.
 
 `WFCTL` = `node "${CLAUDE_PLUGIN_ROOT}/scripts/wfctl.js"`
 
+Outside Claude Code (omp), `CLAUDE_PLUGIN_ROOT` is unset: use the plugin root resolved per the skill's Host note. `AskUserQuestion` = the host's question tool (`ask` in omp).
+
 ## Document structure — hub + wiki
 
 ```

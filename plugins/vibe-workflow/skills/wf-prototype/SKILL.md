@@ -5,6 +5,8 @@ description: vibe-workflow stage 10 (Development). Build a working prototype fro
 
 # wf-prototype — 10. Prototype [Development]
 
+> Host note: if paths below still contain the literal `CLAUDE_PLUGIN_ROOT` variable (omp and other non-Claude-Code hosts), replace it with the absolute path of the plugin root, the parent of the `skills/` folder holding this skill (`<skill dir>/../..`). `AskUserQuestion` = the host's question tool (`ask` in omp).
+
 Before starting, Read `${CLAUDE_PLUGIN_ROOT}/reference/stage-rules.md` and follow the common procedure. Stage key: `prototype`.
 **Follow the Doc involvement level section closely** — from this stage on, implementation speed comes first.
 

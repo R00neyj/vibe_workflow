@@ -5,6 +5,8 @@ description: Show the current vibe-workflow progress. Prints which stage the pro
 
 # wf-progress — Progress status
 
+> Host note: if paths below still contain the literal `CLAUDE_PLUGIN_ROOT` variable (omp and other non-Claude-Code hosts), replace it with the absolute path of the plugin root, the parent of the `skills/` folder holding this skill (`<skill dir>/../..`). `AskUserQuestion` = the host's question tool (`ask` in omp).
+
 `WFCTL` = `node "${CLAUDE_PLUGIN_ROOT}/scripts/wfctl.js"`
 
 Display only. Do not edit documents or run the next stage.
@@ -23,5 +25,5 @@ Hub .workflow/README.md
 
 3. If the current stage document has a filled `At a glance` summary, append its first line.
 4. If the hub has `Open questions`, report only the count.
-5. Display note: the progress panel opens automatically on the right at session start in a wide window (about 110+ columns). In a narrow window it shows as one line in the status line below the prompt. `/progress` opens it any time.
+5. Display note: in Claude Code the progress panel opens automatically on the right at session start in a wide window (about 110+ columns); in a narrow window it shows as one line in the status line below the prompt. In omp it is a footer status line. `/progress` opens the panel (Claude Code) or toggles a progress widget (omp).
 6. The user decides whether to continue. If they say "next step", go to `/wf-next`.

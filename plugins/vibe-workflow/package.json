@@ -1,0 +1,9 @@
+{
+  "name": "vibe-workflow",
+  "private": true,
+  "description": "omp manifest for vibe-workflow: loads the read-only progress display. Skills load from skills/ as in Claude Code.",
+  "license": "MIT",
+  "omp": {
+    "extensions": ["./omp/progress.ts"]
+  }
+}
